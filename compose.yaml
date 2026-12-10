@@ -1,0 +1,42 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    # Not published: only the app container can reach Ollama.
+
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "ollama pull all-minilm && ollama pull qwen2.5:3b"]
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      args:
+        SKA_OFFLINE_BUILD: ${SKA_OFFLINE_BUILD:-0}
+    env_file: .env # must define SKA_AUDIT_SECRET (see README); .env is git-ignored
+    environment:
+      SKA_OLLAMA_URL: http://ollama:11434
+      SKA_DOCS_DIR: /service/demo_docs
+      SKA_VAR_DIR: /service/var
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./var:/service/var
+
+volumes:
+  ollama_data:

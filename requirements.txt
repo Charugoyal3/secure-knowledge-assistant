@@ -1,0 +1,6 @@
+fastapi==0.165.2
+mcp==1.30.0
+langgraph==1.2.25
+uvicorn==0.55.0
+PyYAML==6.0.4
+httpx>=0.28

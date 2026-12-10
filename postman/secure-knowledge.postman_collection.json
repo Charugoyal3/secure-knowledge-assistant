@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Secure Knowledge Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "apiKey", "value": "paste the contents of var/general.key here" }
+  ],
+  "item": [
+    {
+      "name": "healthz",
+      "request": { "method": "GET", "url": "{{baseUrl}}/healthz" }
+    },
+    {
+      "name": "ask (cited answer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"question\": \"What time does reception open on weekdays?\"}" },
+        "url": "{{baseUrl}}/ask"
+      }
+    },
+    {
+      "name": "ask (no key -> 401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"question\": \"What time does reception open on weekdays?\"}" },
+        "url": "{{baseUrl}}/ask"
+      }
+    },
+    {
+      "name": "mcp tools/list",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json, text/event-stream" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" },
+        "url": "{{baseUrl}}/mcp"
+      }
+    },
+    {
+      "name": "mcp list_sources",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json, text/event-stream" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"list_sources\", \"arguments\": {}}}" },
+        "url": "{{baseUrl}}/mcp"
+      }
+    },
+    {
+      "name": "mcp search_knowledge",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json, text/event-stream" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"search_knowledge\", \"arguments\": {\"query\": \"visitor check-in\"}}}" },
+        "url": "{{baseUrl}}/mcp"
+      }
+    },
+    {
+      "name": "mcp get_document_section",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json, text/event-stream" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"get_document_section\", \"arguments\": {\"doc_id\": \"demo-workplace\", \"section_id\": \"visitor-check-in\"}}}" },
+        "url": "{{baseUrl}}/mcp"
+      }
+    }
+  ]
+}

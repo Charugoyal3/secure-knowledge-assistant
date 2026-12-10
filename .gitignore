@@ -1,0 +1,16 @@
+var/
+sample_docs/
+test_questions_all.md
+*.jsonl
+.jsonl
+*.mp4
+*.mov
+*.sqlite3
+*.key
+*.db
+*.log
+docker/wheels/
+.venv/
+.env
+__pycache__/
+.pytest_cache/
